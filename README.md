@@ -1,5 +1,3 @@
-# HW7 – Widget Request Consumer (Python)
-
 ## Setup
 ```
 conda activate cs5270
