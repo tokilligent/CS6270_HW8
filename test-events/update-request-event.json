@@ -1,0 +1,32 @@
+{
+  "resource": "/widget-requests",
+  "path": "/widget-requests",
+  "httpMethod": "POST",
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Host": "abc123.execute-api.us-east-1.amazonaws.com",
+    "User-Agent": "curl/8.5.0"
+  },
+  "multiValueHeaders": {
+    "Content-Type": [
+      "application/json"
+    ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+    "resourcePath": "/widget-requests",
+    "httpMethod": "POST",
+    "path": "/prod/widget-requests",
+    "stage": "prod",
+    "requestId": "apigw-test-update",
+    "identity": {
+      "sourceIp": "203.0.113.10"
+    }
+  },
+  "body": "{\"type\": \"update\", \"requestId\": \"req-update-1\", \"widgetId\": \"widget-1\", \"owner\": \"Sue Smith\", \"label\": \"RED\", \"description\": null, \"otherAttributes\": [{\"name\": \"size\", \"value\": \"20\"}, {\"name\": \"size-unit\", \"value\": \"\"}, {\"name\": \"color\", \"value\": \"red\"}]}",
+  "isBase64Encoded": false
+}

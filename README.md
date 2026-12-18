@@ -55,3 +55,46 @@ A widget's `id` and `owner` never change.
 
 ## System test logs
 `logs/producer-*.log` and `logs/consumer-*.log`: one run storing widgets in S3 and one storing them in DynamoDB.
+
+# HW8 – widget-request-handler Lambda
+
+Design: see `DESIGN.md`. Code: `request_handler/` (`handler.py` entry point, `api.py` proxy events/responses,
+`service.py` validate + enqueue, `queue.py` SQS). Validation reuses `consumer.models.parse_request`.
+
+## Build and deploy
+```
+conda activate cs5270
+scripts/build_lambda.sh                  # -> build/widget-request-handler.zip (Python 3.12, x86_64)
+scripts/deploy_lambda.sh cs5270-requests # creates or updates the function (role LabRole)
+scripts/deploy_api.sh                    # creates or updates widget-request-api and deploys stage prod
+```
+Handler `request_handler.handler.lambda_handler`; environment variable `REQUEST_QUEUE_URL`.
+
+`widget-request-api` is a Regional REST API with one method, `POST /widget-requests`, using Lambda proxy
+integration with `widget-request-handler`. Invoke URL:
+`https://eog6e51q78.execute-api.us-east-1.amazonaws.com/prod/widget-requests`
+```
+scripts/send_request.sh requests/create.json https://eog6e51q78.execute-api.us-east-1.amazonaws.com/prod/widget-requests
+```
+
+## Tests
+```
+python -m pytest tests/test_rh_*.py --cov=request_handler --cov-branch --cov-report=term-missing
+```
+
+## Lambda Console test events
+`test-events/` holds the API Gateway (REST API, Lambda proxy) test events that are also saved with the
+function in the Lambda Console. Each event's `body` is a Widget Request as a JSON string, as in `DESIGN.md`.
+
+| File | Request | Expected response |
+|---|---|---|
+| `create-request-event.json` | create `widget-1` | 202 `{requestId, messageId}` |
+| `update-request-event.json` | update `widget-1` (label, size; remove size-unit; add color) | 202 |
+| `delete-request-event.json` | delete `widget-1` | 202 |
+| `invalid-request-event.json` | owner `Sue Smith 99` breaks the schema | 400 `{error}` |
+
+They can also be run from the CLI:
+```
+aws lambda invoke --function-name widget-request-handler --cli-binary-format raw-in-base64-out \
+    --payload file://test-events/create-request-event.json out.json && cat out.json
+```

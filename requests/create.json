@@ -1,0 +1,3 @@
+{"type": "create", "requestId": "req-create-1", "widgetId": "widget-1", "owner": "Sue Smith",
+ "label": "BLUE", "description": "A blue widget",
+ "otherAttributes": [{"name": "size", "value": "10"}, {"name": "size-unit", "value": "cm"}]}

@@ -1,0 +1,32 @@
+{
+  "resource": "/widget-requests",
+  "path": "/widget-requests",
+  "httpMethod": "POST",
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Host": "abc123.execute-api.us-east-1.amazonaws.com",
+    "User-Agent": "curl/8.5.0"
+  },
+  "multiValueHeaders": {
+    "Content-Type": [
+      "application/json"
+    ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+    "resourcePath": "/widget-requests",
+    "httpMethod": "POST",
+    "path": "/prod/widget-requests",
+    "stage": "prod",
+    "requestId": "apigw-test-create",
+    "identity": {
+      "sourceIp": "203.0.113.10"
+    }
+  },
+  "body": "{\"type\": \"create\", \"requestId\": \"req-create-1\", \"widgetId\": \"widget-1\", \"owner\": \"Sue Smith\", \"label\": \"BLUE\", \"description\": \"A blue widget\", \"otherAttributes\": [{\"name\": \"size\", \"value\": \"10\"}, {\"name\": \"size-unit\", \"value\": \"cm\"}]}",
+  "isBase64Encoded": false
+}

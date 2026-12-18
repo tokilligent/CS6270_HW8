@@ -9,3 +9,4 @@ __pycache__/
 .pytest_cache/
 .claude/
 docker.env
+build/

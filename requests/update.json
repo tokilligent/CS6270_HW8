@@ -1,0 +1,3 @@
+{"type": "update", "requestId": "req-update-1", "widgetId": "widget-1", "owner": "Sue Smith",
+ "label": "RED", "description": null,
+ "otherAttributes": [{"name": "size", "value": "20"}, {"name": "size-unit", "value": ""}, {"name": "color", "value": "red"}]}
